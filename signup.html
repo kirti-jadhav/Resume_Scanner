@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Signup - AI Resume Scanner</title>
+<style>
+body { background:#0a1a3a; margin:0; font-family:Arial; display:flex; justify-content:center; align-items:center; min-height:100vh; background-image: radial-gradient(circle at 20% 30%, #1a3a6a 0%, #0a1a3a 100%); }
+.auth-card { background:white; padding:35px 30px; border-radius:16px; width:380px; box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+.auth-card h2 { margin:0 0 5px 0; color:#0a1a3a; font-size:24px; }
+.auth-card p { margin:0 0 20px 0; color:#555; font-size:14px; }
+.auth-card label { font-weight:bold; font-size:14px; color:#222; display:block; margin-top:15px; }
+.auth-card input { width:100%; padding:12px; margin-top:6px; border:1px solid #ddd; border-radius:8px; background:#f5f6f8; box-sizing:border-box; }
+.auth-card button { width:100%; padding:13px; background:#1a4db3; color:white; border:none; border-radius:8px; font-size:16px; font-weight:bold; margin-top:20px; cursor:pointer; }
+.bottom { text-align:center; margin-top:18px; font-size:14px; }
+.bottom a { color:#1a4db3; text-decoration:none; font-weight:bold; }
+</style>
+</head>
+<body>
+<div class="auth-card">
+<h2>Create an account</h2>
+<p>Join AI Resume Scanner to get started</p>
+<form method="post">
+<label>Full Name</label>
+<input type="text" name="fullname" placeholder="Enter your full name" required>
+<label>Email</label>
+<input type="email" name="email" placeholder="you@example.com" required>
+<label>Password</label>
+<input type="password" name="password" placeholder="Create a password" required>
+<label>Confirm Password</label>
+<input type="password" name="confirm_password" placeholder="Re-enter your password" required>
+<button type="submit">Create Account</button>
+</form>
+<div class="bottom">Already have an account?<br><a href="/login">Log in</a></div>
+</div>
+</body>
+</html>

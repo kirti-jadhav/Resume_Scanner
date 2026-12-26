@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Resume Analytics Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body { font-family: Arial; background:#f4f6f9; margin:0; padding:0; }
+.header { background:white; padding:15px 30px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+.header h2 { margin:0; color:#0a1a3a; }
+.stats { display:flex; gap:20px; padding:20px 30px; }
+.stat-card { background:white; flex:1; padding:20px; border-radius:12px; box-shadow:0 2px 10px rgba(0,0,0,0.05); border-left:4px solid #1a4db3; }
+.stat-card h3 { margin:0; font-size:13px; color:#777; }
+.stat-card p { margin:8px 0 0 0; font-size:22px; font-weight:bold; color:#0a1a3a; }
+.main { display:flex; gap:20px; padding:0 30px 30px 30px; flex-wrap:wrap; }
+.chart-box { background:white; flex:2; padding:20px; border-radius:12px; min-width:300px; }
+.table-box { background:white; flex:1.5; padding:20px; border-radius:12px; min-width:300px; }
+table { width:100%; border-collapse:collapse; margin-top:15px; }
+th { text-align:left; color:#777; font-size:12px; padding:10px; border-bottom:1px solid #eee; }
+td { padding:12px 10px; border-bottom:1px solid #f0f0f0; font-size:14px; }
+.badge { padding:4px 10px; border-radius:20px; font-size:12px; background:#d4edda; color:#155724; }
+.link-btn { background:#1a4db3; color:white; padding:4px 10px; border-radius:6px; text-decoration:none; font-size:12px; }
+.link-btn:hover { background:#0a1a3a; }
+</style>
+</head>
+<body>
+<div class="header" style="display:flex; justify-content:space-between; align-items:center;">
+<h2 style="font-size:18px;">Resume Analytics Dashboard</h2>
+<div>
+<a href="/upload" style="background:#1a4db3; color:white; padding:8px 16px; border-radius:8px; text-decoration:none; margin-right:10px; font-weight:600;">+ Upload</a>
+<a href="/profile" style="background:#eee; color:#333; padding:8px 14px; border-radius:8px; text-decoration:none; margin-right:10px; font-weight:600;">Profile</a>
+<a href="/logout" style="background:#ff3b3b; color:white; padding:8px 14px; border-radius:8px; text-decoration:none; font-weight:600;">Logout</a>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat-card"><h3>Total Users</h3><p>{{ stats.total }}</p></div>
+<div class="stat-card"><h3>My Avg Score</h3><p>{{ stats.avg_exp }}</p></div>
+<div class="stat-card"><h3>My Role</h3><p>{{ stats.top_skill }}</p></div>
+<div class="stat-card"><h3>My Uploads</h3><p>{{ stats.shortlisted }}</p></div>
+</div>
+
+<div class="main">
+<div class="chart-box">
+<h3>Skill Frequency</h3>
+<canvas id="myChart" height="200"></canvas>
+</div>
+<div class="table-box">
+<h3>My Resumes - Rank Wise</h3>
+<table>
+<tr><th>Rank</th><th>File / Role</th><th>Score</th><th>Action</th></tr>
+{% if my_resumes %}
+  {% for r in my_resumes %}
+  <tr>
+    <td>#{{ loop.index }}</td>
+    <td>
+        <a href="/result/{{ r.id }}" style="text-decoration:none; color:#1a4db3; font-weight:600;" title="Click to view result">
+        {{ r.file_name[:30] }}
+        </a>
+    </td>
+    <td>
+      {% if r.score >= 75 %}<span style="color:green; font-weight:bold">{{ r.score }}%</span>
+      {% elif r.score >= 50 %}<span style="color:orange; font-weight:bold">{{ r.score }}%</span>
+      {% else %}<span style="color:red; font-weight:bold">{{ r.score }}%</span>
+      {% endif %}
+    </td>
+    <td>
+      <a href="/result/{{ r.id }}" class="link-btn">View</a>
+    </td>
+  </tr>
+  {% endfor %}
+{% else %}
+  <tr><td colspan="4" style="text-align:center; color:#777; padding:30px">No resume uploaded yet. <a href="/upload">Upload Now</a></td></tr>
+{% endif %}
+</table>
+<p style="font-size:12px; color:#777; margin-top:15px;">Tip: File name var click kelyas Result page open hoil.</p>
+</div>
+</div>
+
+<script>
+const ctx = document.getElementById('myChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: {{ skills.keys()|list|tojson }},
+    datasets: [{ label:'Skill Frequency', data: {{ skills.values()|list|tojson }}, backgroundColor:'#1a4db3' }]
+  },
+  options: { responsive:true, plugins:{ legend:{ display:false } } }
+});
+</script>
+
+</body>
+</html>

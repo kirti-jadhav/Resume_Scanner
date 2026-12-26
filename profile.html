@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><title>Profile</title>
+<style>
+body{font-family:Arial;background:radial-gradient(circle at 15% 15%, #4f46e5 0%, transparent 45%),radial-gradient(circle at 85% 85%, #06b6d4 0%, transparent 45%),linear-gradient(135deg,#0f172a,#1e3a8a,#0ea5e9);margin:0;padding:0;min-height:100vh}
+.header{background:white;padding:15px 30px;display:flex;justify-content:space-between;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+.card{background:white;margin:20px auto;max-width:700px;padding:30px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.avatar{width:80px;height:80px;background:linear-gradient(135deg,#1a4db3,#00c6ff);color:white;font-size:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:bold}
+.progress{background:#eef2f7;height:10px;border-radius:10px;overflow:hidden}
+.bar{height:100%;background:#1a4db3;border-radius:10px}
+</style>
+</head><body>
+<div class="header"><b>Resume Analytics</b><div><a href="/dashboard" style="background:#1a4db3;color:white;padding:8px 14px;border-radius:8px;text-decoration:none">← Dashboard</a></div></div>
+
+<div class="card">
+<div style="display:flex;gap:20px;align-items:center">
+<div class="avatar">{{ email[0]|upper if email else 'K' }}</div>
+<div><h2 style="margin:0">{{ email.split('@')[0] if email else 'User' }}</h2><p style="margin:5px 0;color:#666">{{ email or 'kirti11@gmail.com' }}</p><span style="background:#d4edda;color:#155724;padding:4px 10px;border-radius:20px;font-size:12px">✔ Verified</span></div>
+</div>
+
+<hr style="margin:20px 0;border:0;border-top:1px solid #eee">
+
+<div style="display:flex;gap:15px;text-align:center">
+<div style="flex:1;background:#f0f4ff;padding:15px;border-radius:12px"><h2 style="margin:0;color:#1a4db3">{{ total }}</h2><small>Total Uploads</small></div>
+<div style="flex:1;background:#f0fff4;padding:15px;border-radius:12px"><h2 style="margin:0;color:green">{{ avg }}%</h2><small>Avg Score</small></div>
+<div style="flex:1;background:#fff8f0;padding:15px;border-radius:12px"><h2 style="margin:0;color:orange">{{ rank }}</h2><small>Best ID</small></div>
+</div>
+
+<div style="margin-top:20px">
+<p style="display:flex;justify-content:space-between;margin:0 0 5px 0;font-size:13px"><span>Profile Completion</span><b>{{ avg }}%</b></p>
+<div class="progress"><div class="bar" style="width: {{ avg }}%"></div></div>
+</div>
+
+<br>
+<a href="/dashboard" style="background:#1a4db3;color:white;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">Go to Dashboard</a>
+<a href="/logout" style="background:#ffe0e0;color:#d00;padding:10px 18px;border-radius:8px;text-decoration:none;margin-left:10px">Logout</a>
+</div>
+
+</body></html>

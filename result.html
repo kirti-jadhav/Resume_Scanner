@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Result {{ resume.id }}</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;margin:0;padding:20px}
+.card{background:white;padding:25px;border-radius:12px;max-width:800px;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.score{font-size:50px;color:#1a4db3;font-weight:bold;margin:10px 0}
+.badge{padding:5px 12px;border-radius:20px;margin:3px;display:inline-block;font-size:13px}
+.g{background:#d4edda;color:#155724} .r{background:#f8d7da;color:#721c24}
+a.btn{background:#1a4db3;color:white;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="card">
+<a href="/dashboard" style="text-decoration:none">← Back to Dashboard</a>
+<h2>Result for ID: {{ resume.id }}</h2>
+<p><b>File:</b> {{ resume.file_name }}</p>
+<p class="score">{{ resume.score }}%</p>
+<p><b>Role:</b> {{ resume.role }}</p>
+
+<hr>
+<p><b>Matched Skills:</b></p>
+{% for s in resume.matched_skills %}
+<span class="badge g">{{ s }}</span>
+{% endfor %}
+
+<p style="margin-top:15px"><b>Missing Skills:</b></p>
+{% for s in resume.missing_skills %}
+<span class="badge r">{{ s }}</span>
+{% endfor %}
+
+<hr style="margin:20px 0">
+<p><b>Debug Info:</b> ID={{ resume.id }}, File={{ resume.file_name }}, Score={{ resume.score }}</p>
+
+<br>
+<a href="/dashboard" class="btn">Go to Dashboard</a>
+<a href="/upload" class="btn" style="background:#28a745;margin-left:10px">Upload New</a>
+</div>
+</body>
+</html>
