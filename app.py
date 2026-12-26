@@ -6,7 +6,7 @@ from sklearn.metrics.pairwise import cosine_similarity
 from datetime import datetime
 import os
 
-app = Flask(__name__)
+app = Flask(name, template_folder='.')
 app.secret_key = "final_year"
 
 
